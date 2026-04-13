@@ -35,7 +35,7 @@ qemu-system-aarch64 \
     -bios "$FIRMWARE" \
     -drive file="$DISK",format=qcow2,if=virtio \
     -device virtio-net-pci,netdev=net0 \
-    -netdev user,id=net0 \
+    -netdev user,id=net0,hostfwd=tcp::2222-:22 \
     -device virtio-gpu-pci \
     -display cocoa \
     -device qemu-xhci \
